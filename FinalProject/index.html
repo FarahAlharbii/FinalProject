@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إمارة المنطقة الشرقية</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-gray-50">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <!-- Top Bar -->
+        <div class="bg-green-700 text-white py-2">
+            <div class="container mx-auto px-4">
+                <div class="flex justify-between items-center text-sm">
+                    <div class="flex gap-6">
+                        <div id="date" class="text-white ml-auto"></div>
+                    </div>
+                    <div class="flex gap-4">
+                        <a href="tel:800-123-4567" class="flex items-center gap-2 hover:text-green-200 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>800-123-4567</span>
+                        </a>
+                        <a href="mailto:info@eastern.gov.sa" class="flex items-center gap-2 hover:text-green-200 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>info@eastern.gov.sa</span>
+                        </a>
+                        <a href="#" class="flex items-start gap-2 hover:text-green-200 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-14 h-14 bg-green-700 rounded-full flex items-center justify-center overflow-hidden">
+                        <img src="logo.png" class="w-10 h-10 object-contain" />
+                    </div>
+                    <div>
+                        <h1 class="text-xl text-green-800">إمارة المنطقة الشرقية</h1>
+                        <p class="text-sm text-gray-600">المملكة العربية السعودية</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex gap-8 items-center">
+                    <a href="#home" class="text-gray-700 hover:text-green-700 transition">الرئيسية</a>
+                    <a href="#services" class="text-gray-700 hover:text-green-700 transition">الخدمات</a>
+                    <a href="#Statistics" class="text-gray-700 hover:text-green-700 transition">المنطقة الشرقية</a>
+                    <a href="#news" class="text-gray-700 hover:text-green-700 transition">الأخبار</a>
+                    <a href="#contact" class="text-gray-700 hover:text-green-700 transition">اتصل بنا</a>
+
+                    <!-- User Menu / Login Button -->
+                    <div id="authSection"></div>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2">
+                    <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <nav id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+                <a href="#home" class="block py-2 text-gray-700 hover:text-green-700 transition">الرئيسية</a>
+                <a href="#services" class="block py-2 text-gray-700 hover:text-green-700 transition">الخدمات</a>
+                <a href="#Statistics" class="block py-2 text-gray-700 hover:text-green-700 transition">المنطقةالشرقية</a>
+                <a href="#news" class="block py-2 text-gray-700 hover:text-green-700 transition">الأخبار</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-green-700 transition">اتصل بنا</a>
+                <div id="mobileAuthSection" class="mt-4"></div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[600px] overflow-hidden">
+    <div class="absolute inset-0">
+        <img src="images.jpg" alt="المنطقة الشرقية" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-green-900/90 to-green-700/70"></div>
+    </div>
+
+        <div class="relative container mx-auto px-4 h-full flex items-center">
+            <div class="max-w-3xl text-white">
+                <h1 class="text-5xl md:text-6xl mb-6">إمارة المنطقة الشرقية</h1>
+                <p class="text-xl md:text-2xl mb-8 text-green-50">
+                    نحو مستقبل مشرق في خدمة المواطنين والمقيمين بالمنطقة الشرقية
+                </p>
+                <p class="text-lg mb-8 text-green-100 leading-relaxed">
+                    تسعى إمارة المنطقة الشرقية إلى تقديم أفضل الخدمات الحكومية وتطوير البنية التحتية لتحقيق رؤية المملكة
+                    2030
+                </p>
+                <div class="flex gap-4 flex-wrap">
+                    <a href="#services"
+                        class="bg-white text-green-800 px-8 py-3 rounded-lg hover:bg-green-50 transition flex items-center gap-2">
+                        الخدمات الإلكترونية
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </a>
+                    <a href="#contact"
+                        class="border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white/10 transition">
+                        تواصل معنا
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Services Section -->
+<section id="services" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl text-gray-900 mb-4">الخدمات الإلكترونية</h2>
+            نقدم مجموعة شاملة من الخدمات الإلكترونية لتسهيل حياة المواطنين والمقيمين
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+            </p>
+        </div>
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        </div>
+    </div>
+</section>
+
+    <!-- Statistics Section -->
+    <section id="Statistics" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl text-gray-900 mb-4"> المنطقة الشرقية</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    تضم المنطقة الشرقية 111 محافظة متنوعة في طبيعتها ونشاطاتها الاقتصادية
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div
+                    class="text-center p-6 rounded-lg bg-gradient-to-br from-green-50 to-white border border-green-100 hover:shadow-lg transition">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-4xl text-green-800">5.2</span>
+                        <span class="text-2xl text-green-600 mr-1">مليون</span>
+                    </div>
+                    <div class="text-xl text-gray-800 mb-1">نسمة</div>
+                    <div class="text-sm text-gray-600">عدد السكان</div>
+                </div>
+
+                <div
+                    class="text-center p-6 rounded-lg bg-gradient-to-br from-green-50 to-white border border-green-100 hover:shadow-lg transition">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-4xl text-green-800">11</span>
+                    </div>
+                    <div class="text-xl text-gray-800 mb-1">محافظة</div>
+                    <div class="text-sm text-gray-600">في المنطقة</div>
+                </div>
+
+                <div
+                    class="text-center p-6 rounded-lg bg-gradient-to-br from-green-50 to-white border border-green-100 hover:shadow-lg transition">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-4xl text-green-800">672</span>
+                        <span class="text-2xl text-green-600 mr-1">ألف</span>
+                    </div>
+                    <div class="text-xl text-gray-800 mb-1">كم²</div>
+                    <div class="text-sm text-gray-600">المساحة</div>
+                </div>
+
+                <div
+                    class="text-center p-6 rounded-lg bg-gradient-to-br from-green-50 to-white border border-green-100 hover:shadow-lg transition">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                        <svg class="w-8 h-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                    </div>
+                    <div class="mb-2">
+                        <span class="text-4xl text-green-800">95</span>
+                        <span class="text-2xl text-green-600 mr-1">%</span>
+                    </div>
+                    <div class="text-xl text-gray-800 mb-1">رضا المستفيدين</div>
+                    <div class="text-sm text-gray-600">عن الخدمات</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- News Section -->
+    <section id="news" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl text-gray-900 mb-4">آخر الأخبار </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    تابع آخر المستجدات والأخبار من إمارة المنطقة الشرقية
+                </p>
+            </div>
+
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- News will be loaded by JavaScript -->
+            </div>
+
+            <div class="text-center">
+                <a href="#"
+                    class="inline-flex items-center gap-2 bg-green-700 text-white px-8 py-3 rounded-lg hover:bg-green-800 transition">
+                    عرض جميع الأخبار
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl text-gray-900 mb-4">تواصل معنا</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    نحن هنا للإجابة على استفساراتكم وتقديم الدعم اللازم
+                </p>
+            </div>
+    
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div class="text-center p-8 rounded-xl bg-gradient-to-br from-gray-50 to-white border border-gray-100">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-green-100 text-green-700">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl text-gray-900 mb-3">الهاتف</h3>
+                    <p class="text-gray-600">966138330000</p>
+                    <p class="text-gray-600">966138323964</p>
+                </div>
+    
+                <div class="text-center p-8 rounded-xl bg-gradient-to-br from-gray-50 to-white border border-gray-100">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-green-100 text-green-700">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl text-gray-900 mb-3">البريد الإلكتروني</h3>
+                    <p class="text-gray-600">info@shargiah.gov.sa</p>
+                    <p class="text-gray-600">support@shargiah.gov.sa</p>
+                </div>
+    
+                <div class="text-center p-8 rounded-xl bg-gradient-to-br from-gray-50 to-white border border-gray-100">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full mb-4 bg-green-100 text-green-700">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl text-gray-900 mb-3">العنوان</h3>
+                    <p class="text-gray-600">إمارة المنطقة الشرقية</p>
+                    <p class="text-gray-600">الدمام - شارع الملك عبدالعزيز , رقم المبنى: 2985</p>
+                </div>
+            </div>
+    
+            <div class="max-w-3xl mx-auto bg-gradient-to-br from-green-50 to-white p-8 rounded-xl border border-green-100">
+                <h3 class="text-2xl text-gray-900 mb-6 text-center">أرسل رسالة</h3>
+                <form id="contactForm" class="space-y-6">
+    
+                    <!-- الاسم الكامل -->
+                    <div>
+                        <label class="block text-gray-700 mb-2">الاسم الكامل</label>
+                        <input id="fullName" type="text"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:outline-none transition"
+                            placeholder="أدخل اسمك الكامل">
+                        <p id="error-fullName" class="text-red-600 text-xs mt-1 text-right hidden">الرجاء ملء هذا الحقل.</p>
+                    </div>
+    
+                    <!-- البريد الإلكتروني -->
+                    <div>
+                        <label class="block text-gray-700 mb-2">البريد الإلكتروني</label>
+                        <input id="email" type="email"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:outline-none transition"
+                            placeholder="example@email.com">
+                        <p id="error-email" class="text-red-600 text-xs mt-1 text-right hidden">الرجاء ملء هذا الحقل.</p>
+                    </div>
+    
+                    <!-- رقم الجوال + الموضوع -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    
+                        <div>
+                            <label class="block text-gray-700 mb-2">رقم الجوال</label>
+                            <input id="phone" type="tel"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:outline-none transition"
+                                placeholder="05xxxxxxxx">
+                            <p id="error-phone" class="text-red-600 text-xs mt-1 text-right hidden">الرجاء ملء هذا الحقل.
+                            </p>
+                        </div>
+    
+                        <div>
+                            <label class="block text-gray-700 mb-2">الموضوع</label>
+                            <input id="subject" type="text"
+                                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:outline-none transition"
+                                placeholder="موضوع الرسالة">
+                            <p id="error-subject" class="text-red-600 text-xs mt-1 text-right hidden">الرجاء ملء هذا الحقل.
+                            </p>
+                        </div>
+    
+                    </div>
+    
+                    <!-- الرسالة -->
+                    <div>
+                        <label class="block text-gray-700 mb-2">الرسالة</label>
+                        <textarea id="message" rows="6"
+                            class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-green-500 focus:outline-none transition resize-none"
+                            placeholder="اكتب رسالتك هنا..."></textarea>
+                        <p id="error-message" class="text-red-600 text-xs mt-1 text-right hidden">الرجاء ملء هذا الحقل.</p>
+                    </div>
+    
+                    <!-- زر الإرسال -->
+                    <button type="submit"
+                        class="w-full bg-green-700 text-white px-8 py-4 rounded-lg hover:bg-green-800 transition flex items-center justify-center gap-2">
+                        إرسال الرسالة
+                    </button>
+    
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#0f6b39] text-white">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- About Section -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div>
+                            <h3 class="text-lg">إمارة المنطقة الشرقية</h3>
+                            <p class="text-sm text-white">المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+    
+                        <!-- Instagram -->
+                        <a href="#" class="w-10 h-10 rounded-full border border-white flex items-center justify-center 
+                  hover:bg-[#7ce592] transition">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+    
+                        <!-- Email -->
+                        <a href="#" class="w-10 h-10 rounded-full border border-white flex items-center justify-center 
+                  hover:bg-[#7ce592] transition">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <rect x="3" y="6" width="18" height="12" rx="2"></rect>
+                                <polyline points="3,6 12,13 21,6"></polyline>
+                            </svg>
+                        </a>
+    
+                        <!-- YouTube -->
+                        <a href="#" class="w-10 h-10 rounded-full border border-white flex items-center justify-center 
+                  hover:bg-[#7ce592] transition">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+                                <polygon points="10 9 16 12 10 15"></polygon>
+                            </svg>
+                        </a>
+    
+                        <!-- X -->
+                        <a href="#" class="w-10 h-10 rounded-full border border-white flex items-center justify-center 
+                  hover:bg-[#7ce592] transition">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M18 2L6 22"></path>
+                                <path d="M6 2l12 20"></path>
+                            </svg>
+                        </a>
+    
+                    </div>
+                </div>
+    
+                <!-- Quick Links -->
+    
+    
+    
+                <div>
+                    <h3 class="text-lg font-medium text-white mb-3 ">روابط سريعة</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-sm text-white hover:text-[#7ce592] transition">الرئيسية</a></li>
+                        <li><a href="#" class="text-sm text-white hover:text-[#7ce592] transition">عن الإمارة</a></li>
+                        <li><a href="#services" class="text-sm text-white hover:text-[#7ce592] transition">الخدمات الإلكترونية</a>
+                        </li>
+                        <li><a href="#Statistics" class="text-sm text-white hover:text-[#7ce592] transition">المنطقة الشرقية</a></li>
+                        <li><a href="#news" class="text-sm text-white hover:text-[#7ce592] transition">الأخبار</a></li>
+                        <li><a href="#contact" class="text-sm text-white hover:text-[#7ce592] transition">تواصل معنا</a></li>
+                    </ul>
+                </div>
+                <!-- Services -->
+                <div>
+                    <h3 class="font-medium text-lg mb-3 ">الخدمات</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-white hover:text-green-400 transition text-sm">خدمات الإستعلام</a></li>
+                        <li><a href="#services" class="text-white hover:text-green-400 transition text-sm">التصاريح</a></li>
+                        <li><a href="#services" class="text-white hover:text-green-400 transition text-sm">خدمات الموردين</a></li>
+                        <li><a href="#services" class="text-white hover:text-green-400 transition text-sm">البيانات المفتوحة </a>
+                        </li>
+                        <li><a href="#services" class="text-white hover:text-green-400 transition text-sm">الفعاليات والأنشطة</a>
+                        </li>
+                        <li><a href="#services" class="text-white hover:text-green-400 transition text-sm">قياس رضا المستفيدين</a>
+                        </li>
+                    </ul>
+                </div>
+    
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-medium text-lg mb-6">معلومات التواصل</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <div>
+                                <p class="text-sm text-white">966138323964</p>
+                                <p class="text-sm text-white">966138330000</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-white mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <div>
+                                <p class="text-sm text-white">info@shargiah.gov.sa</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <div>
+                                <p class="text-sm text-white">إمارة المنطقة الشرقية</p>
+                                <p class="text-sm text-white">الدمام، المملكة العربية السعودية</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+    
+            <!-- Bottom Bar -->
+            <div class="border-t border-white mt-8 pt-4">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p class="text-white text-sm text-center md:text-right">
+                        © 2025 إمارة المنطقة الشرقية. جميع الحقوق محفوظة.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-white hover:text-green-400 transition text-sm">سياسة الخصوصية</a>
+                        <a href="#" class="text-white hover:text-green-400 transition text-sm">الشروط والأحكام</a>
+                        <a href="#" class="text-white hover:text-green-400 transition text-sm">خريطة الموقع</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <!-- Modal content will be loaded by JavaScript -->
+    </div>
+<div id="editNewsModal" class="hidden"></div>
+
+    <!-- Dashboard Modal -->
+    <div id="dashboardModal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+        <!-- Dashboard content will be loaded by JavaScript -->
+    </div>
+<div id="customAlert" class="hidden fixed inset-0 bg-black/40 z-50 items-center justify-center">
+        <div class="bg-white rounded-2xl shadow-lg max-w-md w-full p-6 text-center relative">
+            <h3 id="alertTitle" class="text-lg font-bold mb-2 text-gray-900"></h3>
+            <p id="alertMessage" class="text-gray-700 mb-4"></p>
+            <button onclick="closeAlert()"
+                class="bg-green-700 text-white px-6 py-2 rounded-lg hover:bg-green-800 transition">
+                تم
+            </button>
+        </div>
+    </div>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+    <!-- Firebase Configuration -->
+    <script src="firebase-config.js"></script>
+
+    <!-- JavaScript Files -->
+    <script src="auth.js"></script>
+    <script src="news.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
